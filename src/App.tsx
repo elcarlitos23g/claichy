@@ -59,7 +59,12 @@ export default function App() {
   const [customPlaylists, setCustomPlaylists] = useState<Playlist[]>([]);
   const [likedSongIds, setLikedSongIds] = useState<string[]>([]);
   const [cachedStats, setCachedStats] = useState({ trackCount: 0, approxSizeMB: 0 });
-  const [isOfflineMode, setIsOfflineMode] = useState(false);
+  const [isOfflineMode, setIsOfflineMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = localStorage.getItem('claichy_offline_mode');
+    if (saved !== null) return saved === 'true';
+    return true;
+  });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Auth & Cloud Sync
@@ -90,7 +95,7 @@ export default function App() {
     queue: [],
     queueIndex: 0,
     isBuffering: false,
-    isOfflineMode: false,
+    isOfflineMode,
     showMiniVideo: false,
     showLyrics: false,
     showQueue: false,
@@ -187,6 +192,7 @@ export default function App() {
     };
     const handleOffline = () => {
       setIsOfflineMode(true);
+      localStorage.setItem('claichy_offline_mode', 'true');
       showToast('Sin conexión: activado modo offline');
     };
 
@@ -585,6 +591,15 @@ export default function App() {
     );
   }, [playerState.repeatMode, showToast]);
 
+  const handleToggleOfflineMode = useCallback(() => {
+    setIsOfflineMode((prev) => {
+      const next = !prev;
+      localStorage.setItem('claichy_offline_mode', String(next));
+      showToast(next ? 'Modo sin conexión activado' : 'Modo en línea activado');
+      return next;
+    });
+  }, [showToast]);
+
   // Like Song
   const handleToggleLike = useCallback(
     (songId: string, songObj?: Song) => {
@@ -930,10 +945,7 @@ export default function App() {
           setIsCreatePlaylistOpen(true);
         }}
         isOfflineMode={isOfflineMode}
-        onToggleOfflineMode={() => {
-          setIsOfflineMode(!isOfflineMode);
-          showToast(!isOfflineMode ? 'Modo sin conexión activado' : 'Modo en línea activado');
-        }}
+        onToggleOfflineMode={handleToggleOfflineMode}
         onOpenOfflineManager={() => setIsOfflineManagerOpen(true)}
         onOpenUploadLocal={() => setIsOfflineManagerOpen(true)}
         onOpenShareModal={() => setIsShareModalOpen(true)}
@@ -954,10 +966,7 @@ export default function App() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           isOfflineMode={isOfflineMode}
-          onToggleOfflineMode={() => {
-            setIsOfflineMode(!isOfflineMode);
-            showToast(!isOfflineMode ? 'Modo sin conexión activado' : 'Modo en línea activado');
-          }}
+          onToggleOfflineMode={handleToggleOfflineMode}
           onOpenOfflineManager={() => setIsOfflineManagerOpen(true)}
           onOpenDirectYouTubeModal={() => setIsDirectYouTubeOpen(true)}
           cachedCount={cachedStats.trackCount}
@@ -1227,10 +1236,7 @@ export default function App() {
         isOpen={isOfflineManagerOpen}
         onClose={() => setIsOfflineManagerOpen(false)}
         isOfflineMode={isOfflineMode}
-        onToggleOfflineMode={() => {
-          setIsOfflineMode(!isOfflineMode);
-          showToast(!isOfflineMode ? 'Modo sin conexión activado' : 'Modo en línea activado');
-        }}
+        onToggleOfflineMode={handleToggleOfflineMode}
         playlists={allPlaylists}
         onImportLocalTracks={handleImportLocalTracks}
         onRefreshStats={refreshStorageStats}

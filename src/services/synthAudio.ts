@@ -14,6 +14,7 @@ class OfflineAudioEngine {
   private onEndedCallback?: () => void;
   private synthCurrentTime = 0;
   private synthDuration = 180;
+  private currentSynthSong: Song | null = null;
 
   constructor() {
     // Initialized on user interaction
@@ -87,14 +88,15 @@ class OfflineAudioEngine {
   }
 
   // Play an offline harmonic synth preview matching track musical key & bpm
-  public playOfflineSynth(song: Song) {
+  public playOfflineSynth(song: Song, startAtSeconds: number = 0) {
     this.stop();
     this.initContext();
     if (!this.audioCtx) return;
 
+    this.currentSynthSong = song;
     this.isSynthPlaying = true;
     this.synthDuration = song.duration || 180;
-    this.synthCurrentTime = 0;
+    this.synthCurrentTime = startAtSeconds;
 
     // Musical scale frequencies based on key
     const baseFreqs: Record<string, number[]> = {
@@ -200,6 +202,10 @@ class OfflineAudioEngine {
   public resume() {
     if (this.localAudioElement) {
       this.localAudioElement.play();
+      return;
+    }
+    if (this.currentSynthSong && !this.isSynthPlaying) {
+      this.playOfflineSynth(this.currentSynthSong, this.synthCurrentTime);
     }
   }
 
