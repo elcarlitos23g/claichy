@@ -59,7 +59,7 @@
         },
         "coverUrl": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 200000
         },
         "color": {
           "type": "string",

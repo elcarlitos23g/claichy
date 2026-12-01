@@ -21,6 +21,7 @@ import {
   savePlaylistToCloud,
   subscribeUserCloudData,
 } from './services/cloudSync';
+import { fetchLyricsForSong } from './services/lyricsService';
 
 // Components
 import { Sidebar } from './components/Sidebar';
@@ -416,6 +417,9 @@ export default function App() {
           });
         }, 3800);
       }
+
+      // Non-blocking background lyrics prefetch so LyricsView opens instantaneously
+      fetchLyricsForSong(song).catch(() => {});
     },
     [allKnownSongs, isOfflineMode, showToast]
   );
@@ -724,6 +728,21 @@ export default function App() {
     showToast('Lista eliminada');
   };
 
+  const handleUpdatePlaylistCover = async (playlistId: string, coverUrl: string) => {
+    const target = customPlaylists.find((p) => p.id === playlistId);
+    if (!target) return;
+    const updated: Playlist = { ...target, coverUrl };
+    await offlineStorage.savePlaylist(updated);
+    setCustomPlaylists((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+    if (selectedPlaylist?.id === updated.id) {
+      setSelectedPlaylist(updated);
+    }
+    if (currentUser) {
+      await savePlaylistToCloud(currentUser.uid, updated, false);
+    }
+    showToast('¡Foto de la lista actualizada!');
+  };
+
   const handleToggleTrackInPlaylist = async (playlistId: string, song: Song) => {
     const pl = customPlaylists.find((p) => p.id === playlistId);
     if (!pl) return;
@@ -1014,6 +1033,7 @@ export default function App() {
                 setCurrentView('search');
               }}
               onClearLikedSongs={handleClearLikedSongs}
+              onUpdatePlaylistCover={handleUpdatePlaylistCover}
             />
           )}
 

@@ -34,8 +34,11 @@ function truncate(val: unknown, max: number, fallback = ''): string {
 
 function safeCoverUrl(url: unknown): string {
   if (typeof url !== 'string' || !url.trim()) return DEFAULT_COVER;
-  if (url.startsWith('data:') || url.length > 500) return DEFAULT_COVER;
-  return url.slice(0, 500);
+  const trimmed = url.trim();
+  if (trimmed.startsWith('data:image/')) {
+    return trimmed.length <= 200000 ? trimmed : DEFAULT_COVER;
+  }
+  return trimmed.slice(0, 500);
 }
 
 function safeDuration(dur: unknown): number {

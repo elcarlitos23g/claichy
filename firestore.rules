@@ -58,7 +58,7 @@ service cloud.firestore {
         && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
         && data.description is string && data.description.size() <= 400
-        && data.coverUrl is string && data.coverUrl.size() <= 500
+        && data.coverUrl is string && data.coverUrl.size() <= 200000
         && data.color is string && data.color.size() <= 32
         && data.isOfflineAvailable is bool
         && data.author is string && data.author.size() <= 80

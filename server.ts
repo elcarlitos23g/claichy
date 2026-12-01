@@ -2,6 +2,7 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import lyricsHandler from './api/lyrics.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,6 +38,11 @@ app.get('/api/download-portable', (_req, res) => {
 // API Route: Download complete pendrive presentation pack (Portable HTML + Launcher + Source code)
 app.get('/api/download-pendrive', (_req, res) => {
   sendDownloadAsset(res, 'Claichy-Pendrive-Profesor.zip', 'Claichy-Pendrive-Profesor.zip');
+});
+
+// API Route: Real-time synced & plain lyrics for any song
+app.get('/api/lyrics', async (req, res) => {
+  await lyricsHandler(req, res);
 });
 
 // API Route: Live real-time YouTube music search for ALL artists in the world

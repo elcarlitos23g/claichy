@@ -129,7 +129,20 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
             </div>
 
             {/* Quick Action Buttons */}
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-0.5 shrink-0">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleLyrics();
+                }}
+                className={`p-2 transition-colors ${
+                  showLyrics ? 'text-amber-400' : 'text-slate-400 hover:text-white'
+                }`}
+                title="Ver letra"
+              >
+                <Mic2 className="w-4 h-4" />
+              </button>
+
               <button
                 onClick={(e) => {
                   e.stopPropagation();

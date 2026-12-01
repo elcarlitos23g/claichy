@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Play,
   Pause,
@@ -9,8 +9,11 @@ import {
   Trash2,
   Plus,
   Disc3,
+  Camera,
+  Loader2,
 } from 'lucide-react';
 import { Playlist, Song } from '../types';
+import { compressPlaylistImage } from '../utils/imageUpload';
 
 interface PlaylistDetailViewProps {
   playlist: Playlist;
@@ -27,6 +30,7 @@ interface PlaylistDetailViewProps {
   onOpenAddToPlaylist: (song: Song) => void;
   onOpenSearchToAdd: () => void;
   onClearLikedSongs?: () => void;
+  onUpdatePlaylistCover?: (playlistId: string, coverUrl: string) => void;
 }
 
 export const PlaylistDetailView: React.FC<PlaylistDetailViewProps> = ({
@@ -44,8 +48,26 @@ export const PlaylistDetailView: React.FC<PlaylistDetailViewProps> = ({
   onOpenAddToPlaylist,
   onOpenSearchToAdd,
   onClearLikedSongs,
+  onUpdatePlaylistCover,
 }) => {
   const [activeMenuSongId, setActiveMenuSongId] = useState<string | null>(null);
+  const [isUpdatingCover, setIsUpdatingCover] = useState(false);
+  const coverInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleCoverFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !onUpdatePlaylistCover) return;
+    setIsUpdatingCover(true);
+    try {
+      const compressed = await compressPlaylistImage(file);
+      onUpdatePlaylistCover(playlist.id, compressed);
+    } catch (err) {
+      console.error('Cover upload error:', err);
+    } finally {
+      setIsUpdatingCover(false);
+      e.target.value = '';
+    }
+  };
 
   const totalDurationSecs = playlist.tracks.reduce((acc, t) => acc + (t.duration || 0), 0);
   const totalMinutes = Math.floor(totalDurationSecs / 60);
@@ -97,6 +119,32 @@ export const PlaylistDetailView: React.FC<PlaylistDetailViewProps> = ({
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
+            )}
+
+            {playlist.isCustom && !playlist.isLikedSongs && onUpdatePlaylistCover && (
+              <>
+                <input
+                  ref={coverInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleCoverFileChange}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => coverInputRef.current?.click()}
+                  disabled={isUpdatingCover}
+                  className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-amber-500 text-white hover:text-slate-950 border border-white/20 text-[11px] font-bold backdrop-blur-md shadow-lg transition-all cursor-pointer"
+                  title="Poner foto en esta lista"
+                >
+                  {isUpdatingCover ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Camera className="w-3.5 h-3.5" />
+                  )}
+                  <span>{isUpdatingCover ? 'Subiendo...' : 'Cambiar foto'}</span>
+                </button>
+              </>
             )}
           </div>
         </div>
