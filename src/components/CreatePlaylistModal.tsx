@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, FolderPlus, DownloadCloud, Disc3 } from 'lucide-react';
+import { X, FolderPlus } from 'lucide-react';
 import { Playlist } from '../types';
 
 interface CreatePlaylistModalProps {
@@ -39,9 +39,6 @@ export const CreatePlaylistModal: React.FC<CreatePlaylistModalProps> = ({
     editingPlaylist?.coverUrl || PRESET_COVERS[0]
   );
   const [color, setColor] = useState(editingPlaylist?.color || PRESET_COLORS[0]);
-  const [isOfflineAvailable, setIsOfflineAvailable] = useState(
-    editingPlaylist?.isOfflineAvailable || false
-  );
 
   if (!isOpen) return null;
 
@@ -54,7 +51,7 @@ export const CreatePlaylistModal: React.FC<CreatePlaylistModalProps> = ({
       description: description.trim() || 'Lista curada en Claichy Audio Studio',
       coverUrl,
       color,
-      isOfflineAvailable,
+      isOfflineAvailable: false,
     });
     onClose();
   };
@@ -180,27 +177,6 @@ export const CreatePlaylistModal: React.FC<CreatePlaylistModalProps> = ({
                 />
               ))}
             </div>
-          </div>
-
-          {/* Offline Option */}
-          <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-900/60 border border-amber-500/15">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-                <DownloadCloud className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-white">Disponible en Modo Sin Conexión</p>
-                <p className="text-[11px] text-slate-400">
-                  Cachear metadatos y síntesis melódica en el dispositivo
-                </p>
-              </div>
-            </div>
-            <input
-              type="checkbox"
-              checked={isOfflineAvailable}
-              onChange={(e) => setIsOfflineAvailable(e.target.checked)}
-              className="w-4 h-4 accent-amber-500 cursor-pointer rounded"
-            />
           </div>
 
           {/* Actions */}

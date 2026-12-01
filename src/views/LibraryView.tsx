@@ -2,12 +2,8 @@ import React, { useState } from 'react';
 import {
   Plus,
   Heart,
-  DownloadCloud,
   FileAudio,
-  Music,
   Play,
-  HardDriveDownload,
-  Upload,
   Disc3,
   Layers,
 } from 'lucide-react';
@@ -30,11 +26,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   onOpenUploadLocal,
   onPlaySong,
 }) => {
-  const [filter, setFilter] = useState<'all' | 'custom' | 'offline'>('all');
+  const [filter, setFilter] = useState<'all' | 'custom'>('all');
 
   const filteredPlaylists = playlists.filter((p) => {
     if (filter === 'custom') return p.isCustom;
-    if (filter === 'offline') return p.isOfflineAvailable;
     return true;
   });
 
@@ -48,7 +43,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             <span>Tu Colección & Listas</span>
           </h1>
           <p className="text-xs sm:text-sm text-neutral-400 mt-1">
-            Organiza tus listas de reproducción y gestiona tu música disponible sin conexión
+            Organiza tus listas de reproducción y sube tus archivos MP3 locales
           </p>
         </div>
 
@@ -93,18 +88,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           }`}
         >
           Creadas por ti ({playlists.filter((p) => p.isCustom).length})
-        </button>
-
-        <button
-          onClick={() => setFilter('offline')}
-          className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
-            filter === 'offline'
-              ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20'
-              : 'bg-white/[0.03] text-neutral-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.06]'
-          }`}
-        >
-          <HardDriveDownload className="w-3.5 h-3.5" />
-          <span>Sin Conexión ({playlists.filter((p) => p.isOfflineAvailable).length})</span>
         </button>
       </div>
 
@@ -174,12 +157,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               >
                 <Play className="w-4 h-4 fill-current translate-x-0.5" />
               </button>
-
-              {playlist.isOfflineAvailable && (
-                <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-amber-400 text-[10px] font-bold border border-amber-400/30">
-                  Offline
-                </div>
-              )}
             </div>
 
             <h3 className="font-bold text-sm text-white truncate mb-0.5 group-hover:text-amber-300 transition-colors">

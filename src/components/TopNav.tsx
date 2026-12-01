@@ -3,10 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Search,
-  Wifi,
-  WifiOff,
   Youtube,
-  HardDrive,
   LogIn,
   Share2,
   Cloud,
@@ -24,11 +21,7 @@ interface TopNavProps {
   onGoForward: () => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
-  isOfflineMode: boolean;
-  onToggleOfflineMode: () => void;
-  onOpenOfflineManager: () => void;
   onOpenDirectYouTubeModal: () => void;
-  cachedCount: number;
   onOpenShareModal?: () => void;
   user: FirebaseUser | null;
   onOpenAuthModal: () => void;
@@ -43,11 +36,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   onGoForward,
   searchQuery,
   onSearchChange,
-  isOfflineMode,
-  onToggleOfflineMode,
-  onOpenOfflineManager,
   onOpenDirectYouTubeModal,
-  cachedCount,
   onOpenShareModal,
   user,
   onOpenAuthModal,
@@ -132,39 +121,6 @@ export const TopNav: React.FC<TopNavProps> = ({
             <span className="hidden md:inline">Compartir</span>
           </button>
         )}
-
-        {/* Offline Mode Switch */}
-        <button
-          onClick={onToggleOfflineMode}
-          className={`flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
-            isOfflineMode
-              ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-sm'
-              : 'bg-white/[0.04] text-neutral-300 border-white/[0.08] hover:border-white/20'
-          }`}
-          title={isOfflineMode ? 'Modo sin conexión activo' : 'Modo en línea'}
-        >
-          {isOfflineMode ? (
-            <>
-              <WifiOff className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden sm:inline">Offline</span>
-            </>
-          ) : (
-            <>
-              <Wifi className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">En línea</span>
-            </>
-          )}
-        </button>
-
-        {/* Storage stats */}
-        <button
-          onClick={onOpenOfflineManager}
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-all"
-          title="Ver almacenamiento sin conexión"
-        >
-          <HardDrive className="w-3.5 h-3.5 text-amber-400" />
-          <span>{cachedCount}</span>
-        </button>
 
         {/* Account / Google Sign-In Button */}
         {user ? (

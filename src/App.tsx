@@ -58,12 +58,9 @@ export default function App() {
   // Storage and Playlists
   const [customPlaylists, setCustomPlaylists] = useState<Playlist[]>([]);
   const [likedSongIds, setLikedSongIds] = useState<string[]>([]);
-  const [cachedStats, setCachedStats] = useState({ trackCount: 0, approxSizeMB: 0 });
   const [isOfflineMode, setIsOfflineMode] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    const saved = localStorage.getItem('claichy_offline_mode');
-    if (saved !== null) return saved === 'true';
-    return true;
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+    return navigator.onLine === false;
   });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -167,12 +164,6 @@ export default function App() {
     }, 3200);
   }, []);
 
-  // Refresh storage statistics
-  const refreshStorageStats = useCallback(async () => {
-    const stats = await offlineStorage.getOfflineStats();
-    setCachedStats({ trackCount: stats.trackCount, approxSizeMB: stats.approxSizeMB });
-  }, []);
-
   // Load custom playlists & likes on mount
   useEffect(() => {
     async function loadData() {
@@ -181,19 +172,15 @@ export default function App() {
 
       const likes = offlineStorage.getLikedSongIds();
       setLikedSongIds(likes);
-
-      await refreshStorageStats();
     }
     loadData();
 
     // Listen to network changes
     const handleOnline = () => {
-      showToast('Conexión a internet restablecida');
+      setIsOfflineMode(false);
     };
     const handleOffline = () => {
       setIsOfflineMode(true);
-      localStorage.setItem('claichy_offline_mode', 'true');
-      showToast('Sin conexión: activado modo offline');
     };
 
     window.addEventListener('online', handleOnline);
@@ -203,7 +190,7 @@ export default function App() {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [refreshStorageStats, showToast]);
+  }, []);
 
   // Listen to Firebase Auth state and sync user's playlists & likes with Firestore
   useEffect(() => {
@@ -591,15 +578,6 @@ export default function App() {
     );
   }, [playerState.repeatMode, showToast]);
 
-  const handleToggleOfflineMode = useCallback(() => {
-    setIsOfflineMode((prev) => {
-      const next = !prev;
-      localStorage.setItem('claichy_offline_mode', String(next));
-      showToast(next ? 'Modo sin conexión activado' : 'Modo en línea activado');
-      return next;
-    });
-  }, [showToast]);
-
   // Like Song
   const handleToggleLike = useCallback(
     (songId: string, songObj?: Song) => {
@@ -746,38 +724,6 @@ export default function App() {
     showToast('Lista eliminada');
   };
 
-  const handleToggleOfflineDownload = async (playlistId: string) => {
-    const target = allPlaylists.find((p) => p.id === playlistId);
-    if (!target) return;
-
-    const nextState = !target.isOfflineAvailable;
-    const updated = { ...target, isOfflineAvailable: nextState };
-
-    if (target.isCustom) {
-      await offlineStorage.savePlaylist(updated);
-      setCustomPlaylists((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
-      if (currentUser) {
-        await savePlaylistToCloud(currentUser.uid, updated, false);
-      }
-    }
-
-    if (selectedPlaylist?.id === playlistId) {
-      setSelectedPlaylist(updated);
-    }
-
-    // Cache or uncache tracks
-    if (nextState) {
-      for (const track of target.tracks) {
-        await offlineStorage.cacheTrack(track);
-      }
-      showToast('Lista descargada para Modo Sin Conexión');
-    } else {
-      showToast('Descarga sin conexión eliminada');
-    }
-
-    await refreshStorageStats();
-  };
-
   const handleToggleTrackInPlaylist = async (playlistId: string, song: Song) => {
     const pl = customPlaylists.find((p) => p.id === playlistId);
     if (!pl) return;
@@ -860,8 +806,8 @@ export default function App() {
     if (!localPlaylist) {
       localPlaylist = {
         id: 'pl-local-audios',
-        title: 'Archivos Locales Offline',
-        description: 'Tus canciones en MP3/WAV guardadas en la memoria local.',
+        title: 'Archivos Locales',
+        description: 'Tus canciones en MP3/WAV subidas desde tu dispositivo.',
         coverUrl:
           '/assets/images/playlist_rock_classics_1794094172992.jpg',
         color: '#D97706',
@@ -944,9 +890,6 @@ export default function App() {
           setEditingPlaylist(null);
           setIsCreatePlaylistOpen(true);
         }}
-        isOfflineMode={isOfflineMode}
-        onToggleOfflineMode={handleToggleOfflineMode}
-        onOpenOfflineManager={() => setIsOfflineManagerOpen(true)}
         onOpenUploadLocal={() => setIsOfflineManagerOpen(true)}
         onOpenShareModal={() => setIsShareModalOpen(true)}
         user={currentUser}
@@ -965,11 +908,7 @@ export default function App() {
           onGoForward={handleGoForward}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          isOfflineMode={isOfflineMode}
-          onToggleOfflineMode={handleToggleOfflineMode}
-          onOpenOfflineManager={() => setIsOfflineManagerOpen(true)}
           onOpenDirectYouTubeModal={() => setIsDirectYouTubeOpen(true)}
-          cachedCount={cachedStats.trackCount}
           onOpenShareModal={() => setIsShareModalOpen(true)}
           user={currentUser}
           onOpenAuthModal={() => setIsAuthModalOpen(true)}
@@ -1054,7 +993,6 @@ export default function App() {
               }}
               onToggleLike={handleToggleLike}
               isLiked={isLiked}
-              onToggleOfflineDownload={handleToggleOfflineDownload}
               onRemoveTrack={handleRemoveTrackFromPlaylist}
               onEditPlaylist={(pl) => {
                 setEditingPlaylist(pl);
@@ -1140,7 +1078,6 @@ export default function App() {
           <BottomNav
             currentView={currentView}
             onNavigate={navigateTo}
-            isOfflineMode={isOfflineMode}
             onOpenOfflineManager={() => setIsOfflineManagerOpen(true)}
             onOpenShareModal={() => setIsShareModalOpen(true)}
           />
@@ -1231,17 +1168,11 @@ export default function App() {
         }}
       />
 
-      {/* Offline Storage & MP3 Upload Modal */}
+      {/* Local MP3 Upload Modal */}
       <OfflineManagerModal
         isOpen={isOfflineManagerOpen}
         onClose={() => setIsOfflineManagerOpen(false)}
-        isOfflineMode={isOfflineMode}
-        onToggleOfflineMode={handleToggleOfflineMode}
-        playlists={allPlaylists}
         onImportLocalTracks={handleImportLocalTracks}
-        onRefreshStats={refreshStorageStats}
-        cachedCount={cachedStats.trackCount}
-        cachedMB={cachedStats.approxSizeMB}
       />
 
       {/* Share With Friends Modal */}

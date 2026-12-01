@@ -5,11 +5,7 @@ import {
   Disc3,
   Plus,
   Heart,
-  HardDriveDownload,
   FileAudio,
-  Sparkles,
-  Wifi,
-  WifiOff,
   Layers,
   Share2,
   Cloud,
@@ -26,9 +22,6 @@ interface SidebarProps {
   likedSongsCount: number;
   activePlaylistId: string | null;
   onOpenCreatePlaylist: () => void;
-  isOfflineMode: boolean;
-  onToggleOfflineMode: () => void;
-  onOpenOfflineManager: () => void;
   onOpenUploadLocal: () => void;
   onOpenShareModal?: () => void;
   user: FirebaseUser | null;
@@ -42,9 +35,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   likedSongsCount,
   activePlaylistId,
   onOpenCreatePlaylist,
-  isOfflineMode,
-  onToggleOfflineMode,
-  onOpenOfflineManager,
   onOpenUploadLocal,
   onOpenShareModal,
   user,
@@ -145,44 +135,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="truncate flex-1">
               <p className="text-xs font-medium truncate">Subir Audio Local</p>
-              <p className="text-[10px] text-neutral-500">MP3 / WAV sin conexión</p>
+              <p className="text-[10px] text-neutral-500">MP3 / WAV de tu dispositivo</p>
             </div>
-          </button>
-        </div>
-
-        {/* Offline Mode Indicator Tile */}
-        <div className="my-3 p-2.5 rounded-xl bg-gradient-to-r from-white/[0.03] to-white/[0.01] border border-white/[0.06] flex items-center justify-between">
-          <div className="flex items-center gap-2 min-w-0">
-            {isOfflineMode ? (
-              <WifiOff className="w-4 h-4 text-amber-400 shrink-0" />
-            ) : (
-              <Wifi className="w-4 h-4 text-emerald-400 shrink-0" />
-            )}
-            <div className="truncate">
-              <p className="text-[11px] font-semibold text-white leading-tight">
-                {isOfflineMode ? 'Modo Offline' : 'En Línea'}
-              </p>
-              <button
-                onClick={onOpenOfflineManager}
-                className="text-[10px] text-amber-400/90 hover:underline"
-              >
-                Caché local
-              </button>
-            </div>
-          </div>
-
-          <button
-            onClick={onToggleOfflineMode}
-            className={`w-8 h-4 rounded-full transition-colors relative cursor-pointer ${
-              isOfflineMode ? 'bg-amber-500' : 'bg-neutral-700'
-            }`}
-            title="Activar/desactivar modo sin conexión"
-          >
-            <span
-              className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-transform ${
-                isOfflineMode ? 'left-4.5' : 'left-0.5'
-              }`}
-            />
           </button>
         </div>
 

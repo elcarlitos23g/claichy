@@ -69,7 +69,6 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
     isShuffle,
     repeatMode,
     isBuffering,
-    isOfflineMode,
     showLyrics,
     showQueue,
     showMiniVideo,
@@ -235,12 +234,6 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
               {/* Spindle hole */}
               <div className="w-3.5 h-3.5 rounded-full bg-black border border-neutral-700 absolute z-20" />
             </div>
-
-            {isOfflineMode && (
-              <span className="mt-4 text-[10px] font-mono uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
-                ● Reproducción sin conexión
-              </span>
-            )}
           </div>
 
           {/* Track Info & Like */}
@@ -442,11 +435,6 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
                   >
                     {currentTrack.artist}
                   </span>
-                  {isOfflineMode && (
-                    <span className="text-[9px] text-amber-400 bg-amber-400/10 px-1 rounded font-medium shrink-0">
-                      Offline
-                    </span>
-                  )}
                 </div>
               </div>
 

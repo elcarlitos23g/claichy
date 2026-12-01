@@ -43,7 +43,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose, onShowT
         ? rawUrl.replace('ais-dev-', 'ais-pre-')
         : rawUrl;
   const shareTitle = 'Claichy Audio Studio';
-  const shareMessage = `¡Escucha música de todos los artistas en Claichy, con listas personalizadas y modo sin conexión! 🎶🔥`;
+  const shareMessage = `¡Escucha música de todos los artistas en Claichy y crea tus listas personalizadas! 🎶🔥`;
 
   const handleCopyLink = async () => {
     try {
@@ -104,7 +104,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose, onShowT
                 Compartir Claichy con Amigos
               </h2>
               <p className="text-[10px] text-amber-400/80 font-mono uppercase tracking-wider">
-                Música Universal & Sin Conexión
+                Música Universal & Listas
               </p>
             </div>
           </div>

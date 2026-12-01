@@ -60,7 +60,7 @@ const portableHtml = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Claichy Audio Studio - Versión Portable</title>
-    <meta name="description" content="Claichy: Reproductor musical audiophile con transmisión legal vía YouTube API para todos los artistas, listas de reproducción personalizadas y reproducción sin conexión." />
+    <meta name="description" content="Claichy: Reproductor musical audiophile con transmisión legal vía YouTube API para todos los artistas y listas de reproducción personalizadas." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

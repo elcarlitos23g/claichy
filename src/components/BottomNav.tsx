@@ -1,11 +1,10 @@
 import React from 'react';
-import { Compass, Search, Layers, WifiOff, Wifi, Share2 } from 'lucide-react';
+import { Compass, Search, Layers, FileAudio, Share2 } from 'lucide-react';
 import { ViewType } from '../types';
 
 interface BottomNavProps {
   currentView: ViewType;
   onNavigate: (view: ViewType) => void;
-  isOfflineMode: boolean;
   onOpenOfflineManager: () => void;
   onOpenShareModal: () => void;
 }
@@ -13,7 +12,6 @@ interface BottomNavProps {
 export const BottomNav: React.FC<BottomNavProps> = ({
   currentView,
   onNavigate,
-  isOfflineMode,
   onOpenOfflineManager,
   onOpenShareModal,
 }) => {
@@ -57,20 +55,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
       <button
         onClick={onOpenOfflineManager}
-        className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
-          isOfflineMode
-            ? 'text-amber-400 font-bold scale-105'
-            : 'text-neutral-400 hover:text-white'
-        }`}
+        className="flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all text-neutral-400 hover:text-white"
       >
-        {isOfflineMode ? (
-          <WifiOff className="w-5 h-5 text-amber-400 animate-pulse" />
-        ) : (
-          <Wifi className="w-5 h-5 text-emerald-400" />
-        )}
-        <span className="text-[10px] tracking-tight">
-          {isOfflineMode ? 'Offline' : 'Bóveda'}
-        </span>
+        <FileAudio className="w-5 h-5 text-amber-400" />
+        <span className="text-[10px] tracking-tight">MP3 Local</span>
       </button>
 
       <button

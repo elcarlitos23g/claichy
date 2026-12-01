@@ -23,7 +23,7 @@ export default defineConfig(() => {
           name: 'Claichy Audio Studio',
           short_name: 'Claichy',
           description:
-            'Reproductor musical audiophile universal con listas de reproducción personalizadas y bóveda sin conexión.',
+            'Reproductor musical audiophile universal con listas de reproducción personalizadas.',
           theme_color: '#07090e',
           background_color: '#07090e',
           display: 'standalone',

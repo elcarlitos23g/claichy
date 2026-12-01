@@ -59,7 +59,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </h1>
 
             <p className="text-xs sm:text-sm xl:text-base text-neutral-300 leading-relaxed max-w-xl">
-              Disfruta de sonido legal impulsado por YouTube API y reproduce tus listas en cualquier lugar con el modo sin conexión.
+              Disfruta de sonido legal impulsado por YouTube API y crea tus listas de reproducción personalizadas.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 w-full sm:w-auto">
@@ -138,7 +138,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span>Colecciones Claichy</span>
             </h2>
             <p className="text-xs text-neutral-400 mt-0.5">
-              Listas masterizadas para streaming oficial y escucha sin conexión
+              Listas masterizadas para streaming oficial de alta fidelidad
             </p>
           </div>
         </div>
@@ -171,12 +171,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 >
                   <Play className="w-5 h-5 fill-current translate-x-0.5" />
                 </button>
-
-                {playlist.isOfflineAvailable && (
-                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-amber-400 text-[10px] font-bold border border-amber-400/30">
-                    Offline
-                  </div>
-                )}
               </div>
 
               <h3 className="font-bold text-sm text-white truncate mb-1 group-hover:text-amber-300 transition-colors">

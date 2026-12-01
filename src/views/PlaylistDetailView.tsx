@@ -4,14 +4,11 @@ import {
   Pause,
   Heart,
   Clock,
-  DownloadCloud,
   MoreHorizontal,
   Edit2,
   Trash2,
   Plus,
-  Music,
   Disc3,
-  HardDrive,
 } from 'lucide-react';
 import { Playlist, Song } from '../types';
 
@@ -23,7 +20,6 @@ interface PlaylistDetailViewProps {
   onPlayAll: (playlist: Playlist) => void;
   onToggleLike: (songId: string) => void;
   isLiked: (songId: string) => boolean;
-  onToggleOfflineDownload: (playlistId: string) => void;
   onRemoveTrack: (playlistId: string, songId: string) => void;
   onEditPlaylist: (playlist: Playlist) => void;
   onDeletePlaylist: (playlistId: string) => void;
@@ -41,7 +37,6 @@ export const PlaylistDetailView: React.FC<PlaylistDetailViewProps> = ({
   onPlayAll,
   onToggleLike,
   isLiked,
-  onToggleOfflineDownload,
   onRemoveTrack,
   onEditPlaylist,
   onDeletePlaylist,
@@ -124,15 +119,6 @@ export const PlaylistDetailView: React.FC<PlaylistDetailViewProps> = ({
             <span>{playlist.tracks.length} {playlist.tracks.length === 1 ? 'canción' : 'canciones'}</span>
             <span>·</span>
             <span>{totalMinutes} min</span>
-            {playlist.isOfflineAvailable && (
-              <>
-                <span>·</span>
-                <span className="text-amber-400 flex items-center gap-1 font-semibold text-[11px] sm:text-xs">
-                  <DownloadCloud className="w-3.5 h-3.5" />
-                  Disponible sin conexión
-                </span>
-              </>
-            )}
           </div>
         </div>
       </div>
@@ -153,21 +139,6 @@ export const PlaylistDetailView: React.FC<PlaylistDetailViewProps> = ({
               <Play className="w-4 h-4 fill-current translate-x-0.5" />
             )}
             <span>{isCurrentPlaylistPlaying ? 'Pausar' : 'Reproducir'}</span>
-          </button>
-
-          {/* Download for Offline Switch */}
-          <button
-            onClick={() => onToggleOfflineDownload(playlist.id)}
-            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all border ${
-              playlist.isOfflineAvailable
-                ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-sm'
-                : 'bg-white/[0.04] text-neutral-300 border-white/[0.08] hover:border-white/20'
-            }`}
-            title="Activar/desactivar descarga sin conexión"
-          >
-            <DownloadCloud className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="hidden sm:inline">{playlist.isOfflineAvailable ? 'Descargada (Offline)' : 'Descargar para Offline'}</span>
-            <span className="sm:hidden">{playlist.isOfflineAvailable ? 'Offline' : 'Descargar'}</span>
           </button>
 
           {/* Add Songs */}
