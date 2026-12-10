@@ -4,12 +4,21 @@
     <meta name="google-site-verification" content="3JxmzCCpLorS7UTHqGcroqeHf2qXQpsw4W7ZUGwUYCg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Claichy Audio Studio - Reproductor Musical Universal</title>
-    <meta name="description" content="Claichy: Reproductor musical audiophile con transmisión legal vía YouTube API para todos los artistas y listas de reproducción personalizadas." />
-    <meta property="og:title" content="Claichy Audio Studio - Reproductor Musical Universal" />
-    <meta property="og:description" content="Claichy: Reproductor musical audiophile con transmisión legal vía YouTube API para todos los artistas y listas de reproducción personalizadas." />
+    <title>Claichy – Reproductor Musical Online Gratis</title>
+    <meta name="description" content="Escucha música de todos los artistas en Claichy. Busca canciones, mira letras sincronizadas y guarda tus listas personalizadas con foto." />
+    <meta name="keywords" content="Claichy, Claichy Audio Studio, reproductor de música online, escuchar música gratis, letras de canciones, listas de reproducción" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://claichy-1.onrender.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Claichy Audio Studio" />
+    <meta property="og:url" content="https://claichy-1.onrender.com/" />
+    <meta property="og:title" content="Claichy – Reproductor Musical Online Gratis" />
+    <meta property="og:description" content="Escucha música de todos los artistas en Claichy. Busca canciones, mira letras sincronizadas y guarda tus listas personalizadas." />
+    <meta property="og:image" content="https://claichy-1.onrender.com/pwa-512x512.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Claichy – Reproductor Musical Online Gratis" />
+    <meta name="twitter:description" content="Escucha música de todos los artistas en Claichy. Busca canciones, mira letras sincronizadas y guarda tus listas personalizadas." />
+    <meta name="twitter:image" content="https://claichy-1.onrender.com/pwa-512x512.png" />
     <meta name="theme-color" content="#07090e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -20,9 +29,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Claichy",
+        "alternateName": ["Claichy Audio Studio", "Claichy Música"],
+        "url": "https://claichy-1.onrender.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es",
+        "description": "Reproductor musical online gratuito con búsqueda en vivo, letras sincronizadas y listas personalizadas.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
   </head>
   <body class="bg-[#07090e] text-slate-100 selection:bg-amber-500/30 selection:text-amber-200 antialiased overflow-hidden">
-    <div id="root"></div>
+    <div id="root">
+      <main class="max-w-2xl mx-auto p-6 mt-12 text-slate-100 space-y-2">
+        <h1 class="text-2xl font-bold">Claichy – Reproductor Musical Online Gratis</h1>
+        <p class="text-sm text-slate-300">Escucha música de todos los artistas en Claichy. Busca canciones en vivo, mira letras sincronizadas estilo karaoke, sube tus archivos MP3 locales y guarda tus listas personalizadas con foto en la nube.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

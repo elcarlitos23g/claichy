@@ -59,7 +59,7 @@ export default defineConfig(() => {
             '**/Claichy-Portable.html',
             '**/assets/aistudio/**',
           ],
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /robots\.txt$/, /sitemap\.xml$/],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           runtimeCaching: [
             {

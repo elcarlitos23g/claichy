@@ -40,6 +40,31 @@ app.get('/api/download-pendrive', (_req, res) => {
   sendDownloadAsset(res, 'Claichy-Pendrive-Profesor.zip', 'Claichy-Pendrive-Profesor.zip');
 });
 
+// SEO files served cleanly with explicit content types
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain; charset=utf-8');
+  res.send('User-agent: *\nAllow: /\n\nSitemap: https://claichy-1.onrender.com/sitemap.xml\n');
+});
+
+app.get('/sitemap.xml', (_req, res) => {
+  res.type('application/xml; charset=utf-8');
+  res.send(
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '  <url>\n' +
+      '    <loc>https://claichy-1.onrender.com/</loc>\n' +
+      '    <lastmod>2026-12-10</lastmod>\n' +
+      '    <changefreq>weekly</changefreq>\n' +
+      '    <priority>1.0</priority>\n' +
+      '  </url>\n' +
+      '</urlset>\n'
+  );
+});
+
+app.get('/health', (_req, res) => {
+  res.status(200).json({ ok: true, service: 'claichy' });
+});
+
 // API Route: Real-time synced & plain lyrics for any song
 app.get('/api/lyrics', async (req, res) => {
   await lyricsHandler(req, res);
